@@ -78,12 +78,13 @@ test.describe("structured data for Google", () => {
     expect(events).toHaveLength(1);
     expect(events[0]).toMatchObject({
       name: "Sunlark at The Chippo Hotel",
+      description: "Sunlark live at The Chippo Hotel (w/ Flyss, Bedtime). Alt-rock/grunge from Sydney.",
       startDate: "2026-12-19",
       location: {
         name: "The Chippo Hotel",
         address: { streetAddress: "87-91 Abercrombie St", addressLocality: "Chippendale", postalCode: "2008" },
       },
-      offers: { url: TICKETS },
+      offers: { url: TICKETS, price: "17.85", priceCurrency: "AUD" },
     });
   });
 

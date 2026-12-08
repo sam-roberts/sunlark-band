@@ -138,13 +138,14 @@
                     For a show that hasn't happened yet, also add:
                       - the ticket link, inside <span class="show-tickets"> as below
                       - data-venue, data-address, data-suburb, data-postcode (lists the show in Google search)
+                      - data-price: cheapest ticket in AUD *including booking fees* (what Google asks for)
                     The script below sorts this list into UPCOMING and PAST using today's date in Sydney.
                     A show moves to PAST the day after its date and its ticket link is dropped.
                     Nothing ever needs moving by hand.
                 -->
                 <ul class="list list--left" id="shows">
                     <li data-date="2026-12-19" data-venue="The Chippo Hotel" data-address="87-91 Abercrombie St"
-                        data-suburb="Chippendale" data-postcode="2008">19 DEC 2026 — THE CHIPPO (w/ Flyss, Bedtime)<span
+                        data-suburb="Chippendale" data-postcode="2008" data-price="17.85">19 DEC 2026 — THE CHIPPO (w/ Flyss, Bedtime)<span
                             class="show-tickets"> — <a
                                 href="https://tickets.oztix.com.au/outlet/event/c2cb4f44-995d-4564-a827-fe5804620ecd"
                                 target="_blank" rel="noopener noreferrer">BUY TICKETS</a></span></li>
@@ -189,10 +190,15 @@
 
                         // schema.org events: lets upcoming shows appear in Google's event listings.
                         const site = "https://sunlarkband.com/";
+                        // "(w/ Flyss, Bedtime)" in the show's text becomes part of the description.
+                        const lineup = (s) => (s.textContent.match(/\(([^)]*)\)/) || [])[1];
                         const events = upcoming.filter((s) => s.dataset.venue).map((s) => ({
                             "@context": "https://schema.org",
                             "@type": "MusicEvent",
                             name: "Sunlark at " + s.dataset.venue,
+                            description:
+                                "Sunlark live at " + s.dataset.venue + (lineup(s) ? " (" + lineup(s) + ")" : "") +
+                                ". Alt-rock/grunge from Sydney.",
                             startDate: s.dataset.date,
                             eventStatus: "https://schema.org/EventScheduled",
                             eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
@@ -215,6 +221,7 @@
                                     "@type": "Offer",
                                     url: s.querySelector(".show-tickets a").href,
                                     availability: "https://schema.org/InStock",
+                                    ...(s.dataset.price && { price: s.dataset.price, priceCurrency: "AUD" }),
                                 },
                             }),
                         }));

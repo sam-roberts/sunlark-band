@@ -18,7 +18,7 @@ Static website for Sunlark, a Sydney-based alt-rock/grunge band. No build system
 
 ## Shows
 
-All shows live in one `<ul id="shows">` in `index.html`, each `<li>` with `data-date="YYYY-MM-DD"`, in any order. An inline script right after the list splits it into UPCOMING (soonest first) and PAST (newest first) using today's date in Sydney, drops `.show-tickets` links from past shows, and injects schema.org `MusicEvent` JSON-LD for upcoming shows that have `data-venue`/`data-address`/`data-suburb`/`data-postcode`. Shows never need moving by hand. The band's `MusicGroup` JSON-LD is static in `<head>`.
+All shows live in one `<ul id="shows">` in `index.html`, each `<li>` with `data-date="YYYY-MM-DD"`, in any order. An inline script right after the list splits it into UPCOMING (soonest first) and PAST (newest first) using today's date in Sydney, drops `.show-tickets` links from past shows, and injects schema.org `MusicEvent` JSON-LD for upcoming shows that have `data-venue`/`data-address`/`data-suburb`/`data-postcode`. Optional `data-price` is the cheapest ticket in AUD including booking fees (Google wants the price buyers actually pay); the event description is built from the venue and the "(w/ ...)" part of the show's text. Shows never need moving by hand. The band's `MusicGroup` JSON-LD is static in `<head>`.
 
 ## Infrastructure
 
