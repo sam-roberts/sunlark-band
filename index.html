@@ -45,10 +45,8 @@
     }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
-        rel="stylesheet">
+    <link rel="preload" href="fonts/space-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/space-mono-700.woff2" as="font" type="font/woff2" crossorigin>
 
     <link rel="icon" href="images/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="style.css">
@@ -64,13 +62,16 @@
         <header class="header">
             <h1 class="site-title">
                 <a href="/">
-                    <img class="logo" src="images/logo-pink-black.png" alt="Sunlark" loading="eager">
+                    <img class="logo" src="images/logo-1000.webp"
+                        srcset="images/logo-500.webp 500w, images/logo-1000.webp 1000w"
+                        sizes="(min-width: 564px) 500px, calc(100vw - 64px)" width="500" height="322" alt="Sunlark"
+                        fetchpriority="high">
                 </a>
             </h1>
             <p class="tagline">SYDNEY, AUSTRALIA. 2204.<br>ALT-ROCK/GRUNGE<br>EST. 2025</p>
         </header>
 
-        <div class="grid">
+        <main class="grid">
             <section class="grid__listen">
                 <h2><span class="cta">LISTEN</span></h2>
                 <!-- Band-wide links. Releases below are just announcements; newest first. -->
@@ -86,20 +87,44 @@
                 </nav>
                 <div class="release">
                     <p>Our second single, "Hard if you try", is out now!</p>
-                    <img src="images/hiyt-cover-web.webp"
+                    <img src="images/hiyt-cover-512.webp"
                         alt="cover art for music single 'hard if you try' showing the name of the song on a plain cardboard background."
                         width="500" height="500">
 
-                    <iframe width="500" height="315" src="https://www.youtube.com/embed/IqzJ6LW5mJY?si=wi18KY8JkTKc_e0F"
-                        title="Sunlark - Hard if you try (YouTube)" frameborder="0" loading="lazy"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    <!--
+                        YouTube video as a thumbnail; the real player (and its ~550 KB of scripts and cookies)
+                        only loads when someone presses play. To add a video, copy this block and change the id.
+                    -->
+                    <div class="video">
+                        <a href="https://www.youtube.com/watch?v=IqzJ6LW5mJY" data-youtube-id="IqzJ6LW5mJY"
+                            data-title="Sunlark - Hard if you try (YouTube)" aria-label="Play Hard if you try on YouTube">
+                            <img src="https://i.ytimg.com/vi/IqzJ6LW5mJY/hqdefault.jpg" alt="" width="480"
+                                height="360" loading="lazy">
+                            <span class="video__play" aria-hidden="true"></span>
+                        </a>
+                    </div>
+                    <script>
+                        document.querySelectorAll(".video a[data-youtube-id]").forEach((link) => {
+                            link.addEventListener("click", (event) => {
+                                event.preventDefault();
+                                const player = document.createElement("iframe");
+                                player.src = "https://www.youtube-nocookie.com/embed/" + link.dataset.youtubeId + "?autoplay=1";
+                                player.title = link.dataset.title;
+                                player.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+                                player.referrerPolicy = "strict-origin-when-cross-origin";
+                                player.allowFullscreen = true;
+                                link.replaceWith(player);
+                            });
+                        });
+                    </script>
                 </div>
                 <div class="release">
                     <p>Or maybe you'd prefer our debut single, "Naked"</p>
-                    <img src="images/naked-cover-web.webp"
+                    <img src="images/naked-cover-1000.webp"
+                        srcset="images/naked-cover-500.webp 500w, images/naked-cover-1000.webp 1000w"
+                        sizes="(min-width: 564px) 500px, calc(100vw - 64px)"
                         alt="cover art for single naked showing a woman with red nails grabbing onto skin." width="500"
-                        height="500">
+                        height="500" loading="lazy">
                 </div>
             </section>
 
@@ -232,7 +257,7 @@
                     })();
                 </script>
             </section>
-        </div>
+        </main>
     </div>
 </body>
 

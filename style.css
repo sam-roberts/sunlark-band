@@ -1,3 +1,21 @@
+/* Space Mono, self-hosted (SIL Open Font License), Latin subset from Google Fonts.
+   Preloaded in index.html so it's ready before first paint. */
+@font-face {
+  font-family: "Space Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/space-mono-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Space Mono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/space-mono-700.woff2") format("woff2");
+}
+
 :root {
   /* Colors */
   --color-bg: #fac2c2;
@@ -124,6 +142,7 @@ section h3 {
 
 .logo {
   width: 100%;
+  height: auto; /* keep aspect ratio; the width/height attributes reserve the space */
   margin-bottom: var(--space-lg);
   animation: logo-glow 6s ease-in-out infinite;
 }
@@ -187,6 +206,62 @@ section h3 {
 
 .release + .release {
   margin-top: var(--space-lg);
+}
+
+/* YouTube thumbnail that turns into the player on click (16:9, same box either way) */
+
+.video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--color-text);
+}
+
+.video > a,
+.video > iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video img {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: cover; /* crops YouTube's letterbox bars */
+  border-radius: 0;
+}
+
+.video__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4rem;
+  height: 4rem;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--color-text);
+  transition: var(--transition);
+}
+
+.video__play::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 54%;
+  transform: translate(-50%, -50%);
+  border-style: solid;
+  border-width: 0.75rem 0 0.75rem 1.25rem;
+  border-color: transparent transparent transparent var(--color-bg);
+}
+
+.video a:hover .video__play,
+.video a:focus-visible .video__play {
+  transform: translate(-50%, -50%) scale(1.1);
 }
 
 .icon-img {
@@ -256,7 +331,8 @@ footer h2 {
 
   .grid {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    /* Listen gets up to 500px (room for its three buttons in a row); the others share the rest. */
+    grid-template-columns: minmax(0, 500px) 1fr 1fr;
     grid-template-rows: auto 1fr;
     grid-template-areas:
       "listen follow shows"

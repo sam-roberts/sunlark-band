@@ -1,0 +1,13 @@
+# Netlify response headers (https://docs.netlify.com/routing/headers/).
+# Let browsers reuse static files between visits instead of re-checking every time.
+# Images and audio: one week. If you replace one, give the new file a new name so
+# returning visitors don't see the old version for up to a week.
+
+/images/*
+  Cache-Control: public, max-age=604800
+
+/media/*
+  Cache-Control: public, max-age=604800
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

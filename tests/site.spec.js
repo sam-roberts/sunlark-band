@@ -115,10 +115,82 @@ test.describe("structured data for Google", () => {
   });
 });
 
+test.describe("performance", () => {
+  test("loads nothing from YouTube or Google Fonts until someone presses play", async ({ page }) => {
+    const thirdParty = [];
+    page.on("request", (r) => {
+      const host = new URL(r.url()).host;
+      if (host !== "127.0.0.1:4174") thirdParty.push(host);
+    });
+    await openAt(page, "2026-12-08T12:00:00");
+    await page.locator(".video").scrollIntoViewIfNeeded(); // let the lazy thumbnail load
+    await page.waitForLoadState("networkidle");
+
+    // Allowed: analytics, and the static thumbnail image from YouTube's image server.
+    expect([...new Set(thirdParty)].sort()).toEqual(["i.ytimg.com", "static.cloudflareinsights.com"]);
+  });
+
+  test("pressing play swaps the thumbnail for the privacy-enhanced YouTube player", async ({ page }) => {
+    await openAt(page, "2026-12-08T12:00:00");
+    await page.getByRole("link", { name: "Play Hard if you try on YouTube" }).click();
+    const player = page.locator(".video iframe");
+    await expect(player).toHaveAttribute("src", "https://www.youtube-nocookie.com/embed/IqzJ6LW5mJY?autoplay=1");
+    await expect(player).toHaveAttribute("title", "Sunlark - Hard if you try (YouTube)");
+  });
+
+  test("every image reserves its space and every local file loads", async ({ page }) => {
+    const failed = [];
+    page.on("response", (r) => {
+      if (r.url().includes("127.0.0.1") && r.status() >= 400) failed.push(`${r.status()} ${r.url()}`);
+    });
+    await openAt(page, "2026-12-08T12:00:00");
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); // trigger lazy images
+    await page.waitForLoadState("networkidle");
+
+    expect(failed).toEqual([]);
+    for (const img of await page.locator("img").all()) {
+      await expect(img).toHaveAttribute("width", /\d+/);
+      await expect(img).toHaveAttribute("height", /\d+/);
+    }
+  });
+
+  test("the page doesn't jump around while loading", async ({ page }) => {
+    await page.addInitScript(() => {
+      window.__cls = 0;
+      new PerformanceObserver((list) => {
+        for (const e of list.getEntries()) if (!e.hadRecentInput) window.__cls += e.value;
+      }).observe({ type: "layout-shift", buffered: true });
+    });
+    await page.setViewportSize({ width: 412, height: 823 }); // PageSpeed's mobile size
+    // Like a slow phone connection: images and fonts arrive after the page has first been drawn.
+    await page.route(/127\.0\.0\.1.*\.(png|webp|jpg|woff2)$/, async (route) => {
+      await new Promise((r) => setTimeout(r, 800));
+      await route.continue();
+    });
+    await openAt(page, "2026-12-08T12:00:00");
+    await page.waitForLoadState("networkidle");
+    await page.waitForTimeout(500);
+    expect(await page.evaluate(() => window.__cls)).toBeLessThan(0.1);
+  });
+
+  test("uses the self-hosted Space Mono font", async ({ page }) => {
+    await openAt(page, "2026-12-08T12:00:00");
+    const loaded = await page.evaluate(async () => {
+      await document.fonts.ready;
+      return [...document.fonts]
+        .filter((f) => f.family.replace(/"/g, "") === "Space Mono" && f.status === "loaded")
+        .map((f) => f.weight)
+        .sort();
+    });
+    expect(loaded).toEqual(["400", "700"]);
+  });
+});
+
 test.describe("SEO basics", () => {
   test("page has one h1, a canonical URL and an up-to-date description", async ({ page }) => {
     await openAt(page, "2026-12-08T12:00:00");
     await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.locator("main")).toHaveCount(1);
     await expect(page.locator("h1 img")).toHaveAttribute("alt", "Sunlark");
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://sunlarkband.com/");
     const description = await page.locator('meta[name="description"]').getAttribute("content");
