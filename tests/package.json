@@ -1,0 +1,12 @@
+{
+  "name": "sunlark-site-tests",
+  "private": true,
+  "description": "Browser tests for the static site. Not used by the Netlify deploy.",
+  "scripts": {
+    "test": "playwright test",
+    "screenshots": "node screenshots.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}

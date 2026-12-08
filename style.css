@@ -115,6 +115,13 @@ section h3 {
 
 /* Components */
 
+/* The logo is the page's h1; stop heading styles from adding space around it. */
+.site-title {
+  padding-bottom: 0;
+  font-size: inherit;
+  line-height: 0;
+}
+
 .logo {
   width: 100%;
   margin-bottom: var(--space-lg);

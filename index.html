@@ -4,29 +4,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SUNLARK BAND - Sydney, Australia</title>
+    <title>Sunlark | Sydney Alt-Rock/Grunge Band</title>
 
-    <!-- SEO + Social Sharing -->
+    <!-- SEO -->
     <meta name="description"
-        content="Sunlark is a Sydney-based alt-rock/grunge band currently writing music. Follow us on Instagram.">
-    <meta property="og:title" content="Sunlark Band - Sydney, Australia">
-    <meta property="og:description" content="ALT-ROCK/GRUNGE band. Status: Writing.">
-    <meta property="og:image" content="images/logo-pink-black.png">
+        content="Sunlark is an alt-rock/grunge band from Sydney, Australia. Listen to our singles &quot;Hard if you try&quot; and &quot;Naked&quot;, and get tickets to our next show.">
+    <link rel="canonical" href="https://sunlarkband.com/">
+
+    <!-- Social sharing (Facebook, Instagram, iMessage, WhatsApp...). Image URLs must be absolute. -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Sunlark">
+    <meta property="og:url" content="https://sunlarkband.com/">
+    <meta property="og:title" content="Sunlark | Sydney Alt-Rock/Grunge Band">
+    <meta property="og:description"
+        content="Alt-rock/grunge from Sydney. New single &quot;Hard if you try&quot; out now. Upcoming shows and tickets.">
+    <meta property="og:image" content="https://sunlarkband.com/images/sunlark-band-photo.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The four members of Sunlark laughing in front of a brick wall and potted plants.">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Who the band is, for Google (schema.org). Add a Spotify artist or YouTube channel URL to sameAs when we have one. -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "MusicGroup",
+        "name": "Sunlark",
+        "url": "https://sunlarkband.com/",
+        "logo": "https://sunlarkband.com/images/logo-pink-black.png",
+        "image": "https://sunlarkband.com/images/sunlark-band-photo.jpg",
+        "description": "Alt-rock/grunge band from Sydney, Australia.",
+        "genre": ["Alternative rock", "Grunge"],
+        "foundingDate": "2025",
+        "foundingLocation": { "@type": "Place", "name": "Sydney, NSW, Australia" },
+        "sameAs": [
+            "https://www.instagram.com/sunlark2204/",
+            "https://sunlark2204.bandcamp.com/"
+        ]
+    }
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
         rel="stylesheet">
 
     <link rel="icon" href="images/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="style.css">
-
-    <!-- Additional meta tags for better SEO -->
-    <meta name="keywords" content="sunlark, band, sydney, australia, alt-rock, grunge, music">
-    <meta name="author" content="Sunlark Band">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://sunlarkband.com/">
 
     <!-- Analytics -->
     <!-- Cloudflare Web Analytics -->
@@ -37,9 +61,11 @@
 <body>
     <div class="container">
         <header class="header">
-            <a href="/">
-                <img class="logo" src="images/logo-pink-black.png" alt="sunlark band logo" loading="eager">
-            </a>
+            <h1 class="site-title">
+                <a href="/">
+                    <img class="logo" src="images/logo-pink-black.png" alt="Sunlark" loading="eager">
+                </a>
+            </h1>
             <p class="tagline">SYDNEY, AUSTRALIA. 2204.<br>ALT-ROCK/GRUNGE<br>EST. 2025</p>
         </header>
 
@@ -47,13 +73,13 @@
             <section class="grid__listen">
                 <h2><span class="cta">LISTEN</span></h2>
                 <div>
-                    <p>Our second single, "Hard if you try is out now!</p>
+                    <p>Our second single, "Hard if you try", is out now!</p>
                     <img src="images/hiyt-cover-web.webp"
                         alt="cover art for music single 'hard if you try' showing the name of the song on a plain cardboard background."
                         width="500" height="500">
 
                     <iframe width="500" height="315" src="https://www.youtube.com/embed/IqzJ6LW5mJY?si=wi18KY8JkTKc_e0F"
-                        title="YouTube video player" frameborder="0"
+                        title="Sunlark - Hard if you try (YouTube)" frameborder="0" loading="lazy"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                     <nav class="links" aria-label="Streaming links">
@@ -106,27 +132,103 @@
 
             <section class="grid__shows">
                 <h2><span class="cta">SHOWS</span></h2>
-                <h3>UPCOMING</h3>
-                <ul class="list list--left">
-                    <li>None right now.</li>
+                <!--
+                    HOW TO ADD A SHOW
+                    Add one <li> anywhere in this list with data-date="YYYY-MM-DD". Order doesn't matter.
+                    For a show that hasn't happened yet, also add:
+                      - the ticket link, inside <span class="show-tickets"> as below
+                      - data-venue, data-address, data-suburb, data-postcode (lists the show in Google search)
+                    The script below sorts this list into UPCOMING and PAST using today's date in Sydney.
+                    A show moves to PAST the day after its date and its ticket link is dropped.
+                    Nothing ever needs moving by hand.
+                -->
+                <ul class="list list--left" id="shows">
+                    <li data-date="2026-12-19" data-venue="The Chippo Hotel" data-address="87-91 Abercrombie St"
+                        data-suburb="Chippendale" data-postcode="2008">19 DEC 2026 — THE CHIPPO (w/ Flyss, Bedtime)<span
+                            class="show-tickets"> — <a
+                                href="https://tickets.oztix.com.au/outlet/event/c2cb4f44-995d-4564-a827-fe5804620ecd"
+                                target="_blank" rel="noopener noreferrer">BUY TICKETS</a></span></li>
+                    <li data-date="2026-08-28">28 AUG 2026 — LANSDOWNE HOTEL (w/ House of Monkeys, supporting Mary and the Fear of God)</li>
+                    <li data-date="2026-08-14">14 AUG 2026 — MOSHPIT (w/ Phase II, Kurve)</li>
+                    <li data-date="2026-07-10">10 JUL 2026 — VIC ON THE PARK (supporting Hauler)</li>
+                    <li data-date="2026-02-26">26 FEB 2026 — LAZY THINKING (w/ Qwento, Boyfriend Material, TWINR)</li>
+                    <li data-date="2026-02-21">21 FEB 2026 — MOSHPIT (supporting Lukie Jewitt)</li>
+                    <li data-date="2025-11-06">6 NOV 2025 — KISS MY BRASS</li>
+                    <li data-date="2025-09-12">12 SEP 2025 — BOTANY VIEW HOTEL (supporting Hauler)</li>
+                    <li data-date="2025-09-02">2 SEP 2025 — MOSHPIT</li>
+                </ul>
+                <script>
+                    // Split the shows list into UPCOMING and PAST, and tell Google about upcoming shows.
+                    (function () {
+                        const list = document.getElementById("shows");
+                        const shows = [...list.querySelectorAll("li[data-date]")];
+                        // en-CA formats as YYYY-MM-DD, so dates compare as plain strings.
+                        const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Sydney" }).format(new Date());
+                        const byDate = (a, b) => a.dataset.date.localeCompare(b.dataset.date);
 
-                </ul>
-                <h3>PAST</h3>
-                <ul class="list list--left">
-                    <li>28 AUG 2026 — LANSDOWNE HOTEL (w/ House of Monkeys, supporting Mary and the Fear of God)</li>
-                    <li>14 AUG 2026 — MOSHPIT (w/ Phase II, Kurve)</li>
-                    <li>10 JUL 2026 — VIC ON THE PARK (supporting Hauler)</li>
-                    <li>26 FEB 2026 — LAZY THINKING (w/ Qwento, Boyfriend Material, TWINR)</li>
-                    <li>21 FEB 2026 — MOSHPIT (supporting Lukie Jewitt)</li>
-                    <li>6 NOV 2025 — KISS MY BRASS</li>
-                    <li>12 SEP 2025 — BOTANY VIEW HOTEL (supporting Hauler)</li>
-                    <li>2 SEP 2025 — MOSHPIT</li>
-                </ul>
+                        const upcoming = shows.filter((s) => s.dataset.date >= today).sort(byDate); // soonest first
+                        const past = shows.filter((s) => s.dataset.date < today).sort(byDate).reverse(); // newest first
+                        past.forEach((s) => s.querySelector(".show-tickets")?.remove());
+
+                        function group(title, items) {
+                            const heading = document.createElement("h3");
+                            heading.textContent = title;
+                            const ul = document.createElement("ul");
+                            ul.className = "list list--left";
+                            ul.id = "shows-" + title.toLowerCase();
+                            if (items.length) {
+                                ul.append(...items);
+                            } else {
+                                const none = document.createElement("li");
+                                none.textContent = "None right now.";
+                                ul.append(none);
+                            }
+                            return [heading, ul];
+                        }
+                        list.replaceWith(...group("UPCOMING", upcoming), ...(past.length ? group("PAST", past) : []));
+
+                        // schema.org events: lets upcoming shows appear in Google's event listings.
+                        const site = "https://sunlarkband.com/";
+                        const events = upcoming.filter((s) => s.dataset.venue).map((s) => ({
+                            "@context": "https://schema.org",
+                            "@type": "MusicEvent",
+                            name: "Sunlark at " + s.dataset.venue,
+                            startDate: s.dataset.date,
+                            eventStatus: "https://schema.org/EventScheduled",
+                            eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+                            image: site + "images/sunlark-band-photo.jpg",
+                            location: {
+                                "@type": "Place",
+                                name: s.dataset.venue,
+                                address: {
+                                    "@type": "PostalAddress",
+                                    streetAddress: s.dataset.address,
+                                    addressLocality: s.dataset.suburb,
+                                    postalCode: s.dataset.postcode,
+                                    addressRegion: "NSW",
+                                    addressCountry: "AU",
+                                },
+                            },
+                            performer: { "@type": "MusicGroup", name: "Sunlark", url: site },
+                            ...(s.querySelector(".show-tickets a") && {
+                                offers: {
+                                    "@type": "Offer",
+                                    url: s.querySelector(".show-tickets a").href,
+                                    availability: "https://schema.org/InStock",
+                                },
+                            }),
+                        }));
+                        if (events.length) {
+                            const data = document.createElement("script");
+                            data.type = "application/ld+json";
+                            data.textContent = JSON.stringify(events);
+                            document.head.append(data);
+                        }
+                    })();
+                </script>
             </section>
         </div>
     </div>
-
-
 </body>
 
 </html>

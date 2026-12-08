@@ -1,2 +1,8 @@
 # macOS
 .DS_Store
+
+# Browser tests (tests/)
+node_modules/
+tests/test-results/
+tests/playwright-report/
+tests/screenshots/
