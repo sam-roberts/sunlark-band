@@ -70,6 +70,20 @@ test.describe("shows", () => {
   });
 });
 
+test.describe("listen", () => {
+  test("has one set of band-wide links at the top, then the releases", async ({ page }) => {
+    await openAt(page, "2026-12-08T12:00:00");
+    const listen = page.locator(".grid__listen");
+
+    // The links are the first thing after the heading, and appear nowhere else in the section.
+    await expect(listen.locator("h2 + nav.links a")).toHaveText(["SPOTIFY", "BANDCAMP", "STREAMING"]);
+    await expect(listen.locator("nav")).toHaveCount(1);
+    await expect(listen.getByRole("link", { name: "SPOTIFY" })).toHaveAttribute("href", /open\.spotify\.com\/artist\//);
+
+    await expect(listen.locator(".release p")).toHaveText([/Hard if you try/, /Naked/]);
+  });
+});
+
 test.describe("structured data for Google", () => {
   test("lists the upcoming show as a MusicEvent with venue and tickets", async ({ page }) => {
     await openAt(page, "2026-12-08T12:00:00");

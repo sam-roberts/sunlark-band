@@ -24,7 +24,7 @@
     <meta property="og:image:alt" content="The four members of Sunlark laughing in front of a brick wall and potted plants.">
     <meta name="twitter:card" content="summary_large_image">
 
-    <!-- Who the band is, for Google (schema.org). Add a Spotify artist or YouTube channel URL to sameAs when we have one. -->
+    <!-- Who the band is, for Google (schema.org). Add other official profiles (YouTube channel, Apple Music...) to sameAs. -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -39,6 +39,7 @@
         "foundingLocation": { "@type": "Place", "name": "Sydney, NSW, Australia" },
         "sameAs": [
             "https://www.instagram.com/sunlark2204/",
+            "https://open.spotify.com/artist/1PFW7KtCltS5e206xrd7TH",
             "https://sunlark2204.bandcamp.com/"
         ]
     }
@@ -72,7 +73,18 @@
         <div class="grid">
             <section class="grid__listen">
                 <h2><span class="cta">LISTEN</span></h2>
-                <div>
+                <!-- Band-wide links. Releases below are just announcements; newest first. -->
+                <nav class="links" aria-label="Listen on">
+                    <a href="https://open.spotify.com/artist/1PFW7KtCltS5e206xrd7TH" class="link" target="_blank"
+                        rel="noopener noreferrer">
+                        SPOTIFY</a>
+                    <a href="https://sunlark2204.bandcamp.com/" class="link" target="_blank" rel="noopener noreferrer">
+                        BANDCAMP</a>
+                    <a href="https://artists.landr.com/057829509603" class="link" target="_blank"
+                        rel="noopener noreferrer">
+                        STREAMING</a>
+                </nav>
+                <div class="release">
                     <p>Our second single, "Hard if you try", is out now!</p>
                     <img src="images/hiyt-cover-web.webp"
                         alt="cover art for music single 'hard if you try' showing the name of the song on a plain cardboard background."
@@ -82,26 +94,12 @@
                         title="Sunlark - Hard if you try (YouTube)" frameborder="0" loading="lazy"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                    <nav class="links" aria-label="Streaming links">
-                        <a href="https://open.spotify.com/track/6xC95G3xC2ngrh39O1Me9j?si=9277c6dd3c7b4346" class="link"
-                            target="_blank" rel="noopener noreferrer">
-                            SPOTIFY</a>
-                    </nav>
-
                 </div>
-                <div>
+                <div class="release">
                     <p>Or maybe you'd prefer our debut single, "Naked"</p>
                     <img src="images/naked-cover-web.webp"
                         alt="cover art for single naked showing a woman with red nails grabbing onto skin." width="500"
                         height="500">
-                    <nav class="links" aria-label="Streaming links">
-                        <a href="https://artists.landr.com/057829509603" class="link" target="_blank"
-                            rel="noopener noreferrer">
-                            STREAMING</a>
-                        <a href="https://sunlark2204.bandcamp.com/" class="link" target="_blank"
-                            rel="noopener noreferrer">
-                            BANDCAMP</a>
-                    </nav>
                 </div>
             </section>
 

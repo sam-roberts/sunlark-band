@@ -179,6 +179,16 @@ section h3 {
   outline-offset: var(--border-width);
 }
 
+/* Listen section: band-wide links up top, then one block per release */
+
+.grid__listen > .links {
+  margin-bottom: var(--space-lg);
+}
+
+.release + .release {
+  margin-top: var(--space-lg);
+}
+
 .icon-img {
   width: var(--icon-size);
   height: var(--icon-size);
