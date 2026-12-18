@@ -189,19 +189,34 @@ test("a song played free has no metronome controls", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Forward 5 seconds" })).toBeVisible();
 });
 
-test("metronome toggle and count-in are remembered", async ({ page }) => {
+test("first visit: metronome on, both volumes 80%", async ({ page }) => {
   await unlock(page);
   await pick(page, /Tick Song/);
   const metronome = page.getByRole("button", { name: "Metronome", exact: true });
-  await expect(metronome).toHaveText("Off");
-  await metronome.click();
   await expect(metronome).toHaveAttribute("aria-pressed", "true");
   await expect(metronome).toHaveText("On");
   await expect(page.locator("#click-led")).toHaveClass(/on/);
+  await expect(page.locator("#volume")).toHaveValue("80");
+  await expect(page.locator("#click-vol")).toHaveValue("80");
+  await expect(page.locator("#volume-out")).toHaveText("80%");
+  await expect(page.locator("#click-vol-out")).toHaveText("80%");
+});
+
+test("metronome toggle, volumes and count-in are remembered", async ({ page }) => {
+  await unlock(page);
+  await pick(page, /Tick Song/);
+  const metronome = page.getByRole("button", { name: "Metronome", exact: true });
+  await metronome.click();
+  await expect(metronome).toHaveAttribute("aria-pressed", "false");
+  await expect(metronome).toHaveText("Off");
+  await expect(page.locator("#click-led")).not.toHaveClass(/on/);
+  await page.locator("#volume").fill("55");
   await page.getByLabel("Count in one bar").check();
   await page.reload();
   await pick(page, /Tick Song/);
-  await expect(metronome).toHaveAttribute("aria-pressed", "true");
+  // The device's own choices win over the first-visit defaults.
+  await expect(metronome).toHaveAttribute("aria-pressed", "false");
+  await expect(page.locator("#volume")).toHaveValue("55");
   await expect(page.getByLabel("Count in one bar")).toBeChecked();
 });
 
@@ -210,7 +225,6 @@ test("the metronome swings while it plays, and rests otherwise", async ({ page }
   await pick(page, /Tick Song/);
   const angle = () => page.locator("#pendulum").evaluate((el) => parseFloat(el.style.transform.replace("rotate(", "")) || 0);
   expect(await angle()).toBe(0);
-  await page.getByRole("button", { name: "Metronome", exact: true }).click();
   await page.getByRole("button", { name: "Play" }).click();
   const seen = new Set();
   for (let i = 0; i < 12; i++) {

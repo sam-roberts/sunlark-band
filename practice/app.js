@@ -10,8 +10,9 @@ const $ = (id) => document.getElementById(id);
 const engine = new Engine();
 
 // Global settings: they apply to every song and persist on this device.
+// These defaults are for a first visit; after that the device's own choices win.
 const settings = Object.assign(
-  { volume: 100, clickVol: 60, clickOn: false, countIn: false, speed: 100, autoNext: true },
+  { volume: 80, clickVol: 80, clickOn: true, countIn: false, speed: 100, autoNext: true },
   JSON.parse(localStorage.getItem(SETTINGS) || "{}"),
 );
 if (typeof settings.speed !== "number") settings.speed = 100;
