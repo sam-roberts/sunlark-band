@@ -23,8 +23,11 @@
 
     <!-- Password -->
     <form id="unlock" class="unlock" hidden>
+      <!-- Password managers (iPhone Keychain especially) only save a password
+           that comes with a username; the band shares one, so it's fixed. -->
+      <input id="username" name="username" type="text" autocomplete="username" value="Sunlark band" hidden>
       <label for="password">Band password</label>
-      <input id="password" type="password" autocomplete="current-password" required>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
       <button type="submit" class="btn wide">Unlock</button>
       <p id="unlock-msg" class="lcd-msg" role="status"></p>
     </form>

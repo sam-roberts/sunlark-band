@@ -16,3 +16,8 @@
 # so they can be cached. key.json and songs.bin are always re-checked by the page.
 /practice/data/*
   Cache-Control: public, max-age=604800
+
+# Keep search engines out of everything under /practice/ (the page's own
+# noindex tag only covers the page, not its data files).
+/practice/*
+  X-Robots-Tag: noindex, nofollow

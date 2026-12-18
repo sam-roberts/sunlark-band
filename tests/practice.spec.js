@@ -370,3 +370,17 @@ test("Lock asks first", async ({ page }) => {
   await page.getByRole("button", { name: "Lock" }).click();
   await expect(page.locator("#songs")).toBeVisible();
 });
+
+test("the login carries a fixed username so password managers will save it", async ({ page }) => {
+  await page.goto("/practice/");
+  const user = page.locator("#username");
+  await expect(user).toBeHidden();
+  await expect(user).toHaveAttribute("autocomplete", "username");
+  await expect(user).toHaveValue("Sunlark band");
+  await expect(page.locator("#password")).toHaveAttribute("autocomplete", "current-password");
+  // Same form, so managers pair them; unlocking still works and stores no password.
+  await expect(page.locator("#unlock #username")).toHaveCount(1);
+  await unlock(page);
+  const stored = await page.evaluate(() => JSON.stringify({ ...localStorage }));
+  expect(stored).not.toContain(PASSWORD);
+});

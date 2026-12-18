@@ -82,6 +82,13 @@ $("unlock").addEventListener("submit", async (e) => {
     return;
   }
   await saveKey(k);
+  // Offer to save it in the browser's password manager (Chrome, Edge,
+  // Android). Safari and Firefox offer on their own when the form goes.
+  if (window.PasswordCredential) {
+    try {
+      navigator.credentials.store(new PasswordCredential({ id: $("username").value, password: $("password").value, name: "Sunlark practice" })).catch(() => {});
+    } catch {}
+  }
   $("unlock").hidden = true;
   unlocked(k);
 });
