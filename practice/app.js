@@ -4,6 +4,7 @@ import { Engine, peaks } from "./engine.js";
 
 const DATA = new URL("data/", import.meta.url).href;
 const SETTINGS = "sunlark-practice-settings";
+const AUDIO_CACHE = "practice-audio"; // where sw.js keeps saved songs
 const CLICK_ONLY_LENGTH = 600; // seconds a click-only song runs for
 
 const $ = (id) => document.getElementById(id);
@@ -46,6 +47,8 @@ async function boot() {
     $("boot").textContent = "This page only works over a secure (https://) connection. Open it at https://sunlarkband.com/practice/";
     return;
   }
+  // Keeps the page and songs on this device so they work offline (sw.js).
+  if (canSave) navigator.serviceWorker.register(new URL("sw.js", import.meta.url), { updateViaCache: "none" }).catch(() => {});
   try {
     keyInfo = await loadKeyInfo(DATA);
   } catch {
@@ -126,6 +129,7 @@ async function unlocked(k) {
   // Pick up where this device left off (ready to play, not playing).
   const last = songs.find((x) => x.id === settings.lastSong);
   if (last) pickSong(last);
+  tidySaved().then(showSaved);
 }
 
 // ---------- set list ----------
@@ -146,7 +150,7 @@ function renderSongs() {
     const li = document.createElement("li");
     const b = document.createElement("button");
     b.dataset.id = s.id;
-    b.innerHTML = `<span class="n"></span><span class="t"></span><span class="meta"></span><span class="dur"></span>`;
+    b.innerHTML = `<span class="n"></span><span class="t"></span><span class="meta"></span><span class="dur"></span><span class="got"></span>`;
     b.querySelector(".n").textContent = `${i + 1}.`;
     b.querySelector(".t").textContent = s.title;
     b.querySelector(".meta").textContent = songMeta(s);
@@ -156,6 +160,78 @@ function renderSongs() {
     list.append(li);
   });
 }
+
+// ---------- saved for offline ----------
+// sw.js saves each song file the first time it's loaded; "Save all" fetches
+// the rest. Saved files are encrypted like the ones on the server.
+
+const canSave = "serviceWorker" in navigator && "caches" in window;
+let saving = false;
+
+async function savedFiles() {
+  if (!canSave) return new Set();
+  const cache = await caches.open(AUDIO_CACHE);
+  return new Set((await cache.keys()).map((r) => new URL(r.url).pathname.split("/").pop()));
+}
+
+// Drop saved songs that aren't in the song list any more (re-recorded or removed).
+async function tidySaved() {
+  if (!canSave) return;
+  const keep = new Set(songs.map((s) => s.file).filter(Boolean));
+  const cache = await caches.open(AUDIO_CACHE);
+  for (const r of await cache.keys()) if (!keep.has(new URL(r.url).pathname.split("/").pop())) await cache.delete(r);
+}
+
+async function showSaved() {
+  if (!canSave) return;
+  const have = await savedFiles();
+  const withAudio = songs.filter((s) => s.file);
+  const n = withAudio.filter((s) => have.has(s.file)).length;
+  for (const b of document.querySelectorAll("#songs button")) {
+    const s = songs.find((x) => x.id === b.dataset.id);
+    const got = !s.file || have.has(s.file);
+    b.classList.toggle("saved", !!s.file && got);
+    b.classList.toggle("unavailable", !got && !navigator.onLine);
+    b.querySelector(".got").innerHTML = s.file && got ? `<span class="sr">, saved on this device</span>` : "";
+  }
+  if (saving) return;
+  $("offline").hidden = false;
+  $("save-all").hidden = n === withAudio.length;
+  $("offline-msg").textContent =
+    n === withAudio.length
+      ? `All ${n} songs are saved on this device, so they play without internet.`
+      : n
+        ? `${n} of ${withAudio.length} songs are saved on this device and play without internet.`
+        : "Songs you play are saved on this device, so next time they play without internet.";
+}
+
+$("save-all").addEventListener("click", async () => {
+  // Ask the browser not to clear them when space runs low (it may say no).
+  navigator.storage?.persist?.().catch(() => {});
+  saving = true;
+  $("save-all").disabled = true;
+  const cache = await caches.open(AUDIO_CACHE);
+  const have = await savedFiles();
+  const todo = songs.filter((s) => s.file && !have.has(s.file));
+  let problem = null;
+  for (const [i, s] of todo.entries()) {
+    $("offline-msg").textContent = `Saving ${i + 1} of ${todo.length}…`;
+    try {
+      await cache.add(`${DATA}${s.file}`);
+    } catch (err) {
+      problem = err.name === "QuotaExceededError" ? "This device is out of space for saved songs." : "Couldn't save them all. Check your connection and try again.";
+      break;
+    }
+    showSaved();
+  }
+  saving = false;
+  $("save-all").disabled = false;
+  await showSaved();
+  if (problem) $("offline-msg").textContent = problem;
+});
+
+addEventListener("online", () => songs.length && showSaved());
+addEventListener("offline", () => songs.length && showSaved());
 
 // ---------- loading a song ----------
 
@@ -194,7 +270,7 @@ function prefetchAfter(song) {
   const next = nextSong(song, true);
   for (const f of prefetched.keys()) if (f !== next?.file) prefetched.delete(f);
   if (!next || prefetched.has(next.file)) return;
-  fetchEncrypted(next).then((b) => prefetched.set(next.file, b)).catch(() => {});
+  fetchEncrypted(next).then((b) => (prefetched.set(next.file, b), setTimeout(showSaved, 500))).catch(() => {});
 }
 
 async function pickSong(song, { play = false } = {}) {
@@ -251,7 +327,9 @@ async function pickSong(song, { play = false } = {}) {
   } catch (err) {
     if (err.name === "AbortError" || token !== loadToken) return;
     loading.classList.add("error");
-    loading.textContent = "Couldn't load it. Check your connection and pick it again.";
+    loading.textContent = navigator.onLine
+      ? "Couldn't load it. Check your connection and pick it again."
+      : "This song isn't saved on this device yet. Connect to the internet to load it.";
     return;
   }
 
@@ -261,6 +339,7 @@ async function pickSong(song, { play = false } = {}) {
   draw();
   if (play) await startPlaying();
   prefetchAfter(song);
+  showSaved();
 }
 
 function setTitle(song) {

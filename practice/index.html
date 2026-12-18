@@ -7,6 +7,13 @@
   <meta name="theme-color" content="#1b1b22">
   <title>Sunlark · Practice</title>
   <link rel="icon" href="/images/favicon.ico" type="image/x-icon">
+  <!-- Add to home screen: opens like an app, and on iPhone keeps saved songs
+       (Safari clears a site's saved data after ~7 days without a visit otherwise). -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Sunlark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="preload" href="/fonts/barlow-semi-condensed-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/barlow-semi-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="practice.css">
@@ -120,6 +127,10 @@
           <label class="check"><input id="auto-next" type="checkbox" checked> Auto play next song at end</label>
         </div>
         <ol id="songs" class="playlist"></ol>
+        <div id="offline" class="offline" hidden>
+          <p id="offline-msg" role="status"></p>
+          <button id="save-all" class="btn small" hidden>Save all for offline</button>
+        </div>
       </section>
     </div>
   </div>
