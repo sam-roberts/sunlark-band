@@ -159,7 +159,7 @@ button { cursor: pointer; }
 .playlist-panel { grid-area: playlist; }
 
 @media (max-width: 820px) {
-  body { padding: 0 0 64px; }
+  body { padding: 0 0 92px; }
   .window { border-radius: 0; padding: 0 6px 6px; }
   .titlebar { margin: 0 -6px 6px; }
   .titlebtn { padding: 6px 12px; }
@@ -181,7 +181,10 @@ button { cursor: pointer; }
     border-top: 1px solid var(--edge);
     box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.5);
   }
-  .tbtn { height: 50px; }
+  .tbtn { height: 44px; min-width: 42px; padding: 0 7px; }
+  .tbtn.stop { height: 34px; min-width: 34px; margin-left: 2px; }
+  .transport .side { gap: 4px; }
+  .transport { gap: 8px; }
   .playlist button { padding: 12px 10px; }
   .arrange { margin-top: 8px; }
   input[type="range"] { height: 40px; }
@@ -355,11 +358,33 @@ input[type="range"]:disabled { opacity: 0.4; }
 
 /* ---------- transport ---------- */
 
-.transport { display: flex; gap: 4px; margin: 8px 0; }
-.tbtn { flex: 1; height: 38px; display: grid; place-items: center; font-size: 15px; font-weight: 600; }
-.tbtn svg { width: 18px; height: 18px; fill: currentColor; }
-.tbtn.play { flex: 1.6; }
-.tbtn.play svg { width: 22px; height: 22px; }
+/* Like a phone music player: one big round play button dead centre,
+   smaller song and bar buttons either side, stop smallest of all. */
+.transport {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+}
+.transport .side { display: flex; align-items: center; gap: 6px; }
+.transport .left { justify-content: flex-end; }
+.tbtn { height: 34px; min-width: 42px; padding: 0 10px; display: grid; place-items: center; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.tbtn svg { width: 16px; height: 16px; fill: currentColor; }
+.tbtn.stop { height: 28px; min-width: 28px; padding: 0; margin-left: 6px; }
+.tbtn.stop svg { width: 11px; height: 11px; }
+.tbtn.play {
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border-radius: 50%;
+  background: linear-gradient(#ffe3e3, var(--pink) 50%, var(--pink-deep));
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.6), 0 2px 6px rgba(0, 0, 0, 0.5);
+  color: #1a0c10;
+}
+.tbtn.play:active:not(:disabled) { background: linear-gradient(var(--pink-deep), var(--pink)); }
+.tbtn.play svg { width: 28px; height: 28px; }
+.tbtn.play .i-play { transform: translateX(2px); } /* optical centre of the triangle */
 .tbtn.play .i-pause, .tbtn.play.playing .i-play { display: none; }
 .tbtn.play.playing .i-pause { display: inline; }
 

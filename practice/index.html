@@ -35,23 +35,23 @@
         <h2 class="label">Volume</h2>
         <div class="slider-row">
           <label for="volume">Song</label>
-          <input id="volume" type="range" min="0" max="100" value="100">
+          <input id="volume" type="range" min="0" max="100" value="80">
           <output id="volume-out" for="volume"></output>
         </div>
         <div class="slider-row">
           <label for="click-vol">Metronome</label>
-          <input id="click-vol" type="range" min="0" max="100" value="60">
+          <input id="click-vol" type="range" min="0" max="100" value="80">
           <output id="click-vol-out" for="click-vol"></output>
         </div>
 
         <h2 class="label">Metronome</h2>
-        <button id="click" class="btn click-btn" aria-pressed="false" aria-label="Metronome">
+        <button id="click" class="btn click-btn" aria-pressed="true" aria-label="Metronome">
           <svg class="metronome" viewBox="0 0 32 40" aria-hidden="true">
             <path class="body" d="M10 4h12l7 32H3z"/>
             <rect class="face" x="9.5" y="27" width="13" height="6" rx="1"/>
             <g id="pendulum" class="pendulum"><line x1="16" y1="31" x2="16" y2="6"/><rect x="13.5" y="12" width="5" height="4" rx="1"/></g>
           </svg>
-          <span id="click-text">Off</span>
+          <span id="click-text">On</span>
         </button>
         <label class="check"><input id="count-in" type="checkbox"> Count in one bar</label>
 
@@ -86,13 +86,18 @@
           </div>
         </div>
 
+        <!-- Play sits dead centre and biggest; the rest are smaller, stop smallest. -->
         <div class="transport">
-          <button id="prev" class="btn tbtn" aria-label="Previous song" title="Previous song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.5v14H6zM19 5v14L9 12z"/></svg></button>
-          <button id="back" class="btn tbtn jump" aria-label="Back a bar" title="Back a bar (←)">−1 bar</button>
+          <div class="side left">
+            <button id="prev" class="btn tbtn" aria-label="Previous song" title="Previous song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.5v14H6zM19 5v14L9 12z"/></svg></button>
+            <button id="back" class="btn tbtn jump" aria-label="Back a bar" title="Back a bar (←)">−1 bar</button>
+          </div>
           <button id="play" class="btn tbtn play" aria-label="Play" title="Play / pause (space)"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.5v15L19.5 12z"/><path class="i-pause" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button>
-          <button id="stop" class="btn tbtn" aria-label="Stop" title="Stop: back to where you pressed play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg></button>
-          <button id="fwd" class="btn tbtn jump" aria-label="Forward a bar" title="Forward a bar (→)">+1 bar</button>
-          <button id="next" class="btn tbtn" aria-label="Next song" title="Next song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 5H18v14h-2.5zM5 5v14l10-7z"/></svg></button>
+          <div class="side right">
+            <button id="fwd" class="btn tbtn jump" aria-label="Forward a bar" title="Forward a bar (→)">+1 bar</button>
+            <button id="next" class="btn tbtn" aria-label="Next song" title="Next song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 5H18v14h-2.5zM5 5v14l10-7z"/></svg></button>
+            <button id="stop" class="btn tbtn stop" aria-label="Stop" title="Stop: back to where you pressed play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg></button>
+          </div>
         </div>
 
         <div class="arrange" id="arrange">
