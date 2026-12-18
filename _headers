@@ -11,3 +11,8 @@
 
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Practice player: locked audio files get new random names whenever they change,
+# so they can be cached. key.json and songs.bin are always re-checked by the page.
+/practice/data/*
+  Cache-Control: public, max-age=604800

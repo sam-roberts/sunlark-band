@@ -1,0 +1,16 @@
+[
+  {"id": "dont-wanna-be-free", "title": "Don't Wanna Be Free", "src": "01.mp3", "bpm": 156, "beatsPerBar": 4, "beatUnit": 4},
+  {"id": "make-u-mine", "title": "Make U Mine", "src": "02.mp3", "bpm": 190, "beatsPerBar": 4, "beatUnit": 4},
+  {"id": "cruel-new-world", "title": "Cruel New World", "src": "03.mp3", "bpm": 173, "beatsPerBar": 4, "beatUnit": 4, "trim": [0, 185.5], "sections": [{"from": 0, "to": 118}, {"from": 155.55, "to": 185.5, "countIn": 4}]},
+  {"id": "never-knew", "title": "Never Knew", "src": "04.mp3", "bpm": 126, "beatsPerBar": 4, "beatUnit": 4, "trim": [8.1, null]},
+  {"id": "harbour", "title": "Harbour", "src": "05.mp3", "bpm": 192, "beatsPerBar": 4, "beatUnit": 4},
+  {"id": "urban-decay", "title": "Urban Decay", "src": "06.mp3", "bpm": 158, "beatsPerBar": 4, "beatUnit": 4},
+  {"id": "hard-if-you-try", "title": "Hard If You Try", "src": "07.mp3", "bpm": 120, "beatsPerBar": 4, "beatUnit": 4},
+  {"id": "floating", "title": "Floating", "src": "08.mp3", "bpm": null, "trim": [0, 284.0]},
+  {"id": "sun-goes-down", "title": "Sun Goes Down", "src": "09.mp3", "bpm": 169, "beatsPerBar": 4, "beatUnit": 4, "verifyTempo": true},
+  {"id": "round-again", "title": "Round Again", "src": "10.mp3", "bpm": 145, "beatsPerBar": 4, "beatUnit": 4, "trim": [55.0, null]},
+  {"id": "naked", "title": "Naked", "src": "11.mp3", "bpm": 148, "beatsPerBar": 4, "beatUnit": 4},
+  {"id": "untitled", "title": "Untitled", "src": "12.mp3", "bpm": null},
+  {"id": "reptilia", "title": "Reptilia", "src": "13.mp3", "bpm": 158, "beatsPerBar": 4, "beatUnit": 4, "verifyTempo": true},
+  {"id": "into-the-now", "title": "Into the Now", "src": "14.mp3", "bpm": 202, "beatsPerBar": 6, "beatUnit": 8}
+]

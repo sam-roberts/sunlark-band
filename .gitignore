@@ -6,3 +6,8 @@ node_modules/
 tests/test-results/
 tests/playwright-report/
 tests/screenshots/
+
+# Practice player: unencrypted source audio and analysis virtualenv (never commit)
+practice-src/
+tools/practice/.venv/
+__pycache__/

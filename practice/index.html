@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1b1b22">
+  <title>Sunlark · Practice</title>
+  <link rel="icon" href="/images/favicon.ico" type="image/x-icon">
+  <link rel="preload" href="/fonts/barlow-semi-condensed-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/barlow-semi-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="practice.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="window">
+    <header class="titlebar">
+      <span class="brand">Sunlark practice</span>
+      <button id="lock" class="titlebtn" hidden>Lock</button>
+    </header>
+
+    <p id="boot" class="boot">Loading…</p>
+
+    <!-- Password -->
+    <form id="unlock" class="unlock" hidden>
+      <label for="password">Band password</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <button type="submit" class="btn wide">Unlock</button>
+      <p id="unlock-msg" class="lcd-msg" role="status"></p>
+    </form>
+
+    <div id="app" class="layout" hidden>
+      <!-- Global controls: apply to every song -->
+      <aside class="panel globals" aria-label="Settings for every song">
+        <h2 class="label">Volume</h2>
+        <div class="slider-row">
+          <label for="volume">Song</label>
+          <input id="volume" type="range" min="0" max="100" value="100">
+          <output id="volume-out" for="volume"></output>
+        </div>
+        <div class="slider-row">
+          <label for="click-vol">Metronome</label>
+          <input id="click-vol" type="range" min="0" max="100" value="60">
+          <output id="click-vol-out" for="click-vol"></output>
+        </div>
+
+        <h2 class="label">Metronome</h2>
+        <button id="click" class="btn click-btn" aria-pressed="false" aria-label="Metronome">
+          <svg class="metronome" viewBox="0 0 32 40" aria-hidden="true">
+            <path class="body" d="M10 4h12l7 32H3z"/>
+            <rect class="face" x="9.5" y="27" width="13" height="6" rx="1"/>
+            <g id="pendulum" class="pendulum"><line x1="16" y1="31" x2="16" y2="6"/><rect x="13.5" y="12" width="5" height="4" rx="1"/></g>
+          </svg>
+          <span id="click-text">Off</span>
+        </button>
+        <label class="check"><input id="count-in" type="checkbox"> Count in one bar</label>
+
+        <h2 class="label">Speed</h2>
+        <div class="speed">
+          <input id="speed" type="range" min="50" max="150" step="5" value="100" aria-label="Speed" aria-describedby="speed-out">
+          <div class="notches" aria-hidden="true">
+            <span style="--f: 0">0.5×</span><span style="--f: 0.25">0.75×</span><span style="--f: 0.5">1×</span><span style="--f: 0.75">1.25×</span><span style="--f: 1">1.5×</span>
+          </div>
+          <div class="speed-foot">
+            <output id="speed-out" for="speed"></output>
+            <button id="speed-reset" class="btn small" hidden>Back to 1×</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Player -->
+      <section class="panel player" aria-label="Player">
+        <div class="lcd" id="lcd">
+          <div class="lcd-time">
+            <span id="time" class="big">0:00</span>
+            <span id="total" class="small"></span>
+          </div>
+          <div class="lcd-info">
+            <div class="marquee"><span id="title">Pick a song</span></div>
+            <div class="lcd-row">
+              <span id="bar">Bar –</span>
+              <span id="tempo"></span>
+              <span id="click-led" class="led">Metronome</span>
+            </div>
+            <p id="loading" class="lcd-load" role="status" hidden></p>
+          </div>
+        </div>
+
+        <div class="transport">
+          <button id="prev" class="btn tbtn" aria-label="Previous song" title="Previous song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.5v14H6zM19 5v14L9 12z"/></svg></button>
+          <button id="back" class="btn tbtn jump" aria-label="Back a bar" title="Back a bar (←)">−1 bar</button>
+          <button id="play" class="btn tbtn play" aria-label="Play" title="Play / pause (space)"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.5v15L19.5 12z"/><path class="i-pause" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button>
+          <button id="stop" class="btn tbtn" aria-label="Stop" title="Stop: back to where you pressed play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg></button>
+          <button id="fwd" class="btn tbtn jump" aria-label="Forward a bar" title="Forward a bar (→)">+1 bar</button>
+          <button id="next" class="btn tbtn" aria-label="Next song" title="Next song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 5H18v14h-2.5zM5 5v14l10-7z"/></svg></button>
+        </div>
+
+        <div class="arrange" id="arrange">
+          <div class="heads">
+            <div class="head ruler-head"></div>
+            <div class="head" id="mix-head">Full mix</div>
+            <div class="head" id="click-head">Metronome</div>
+          </div>
+          <canvas id="lanes" class="lanes" aria-label="Song timeline: tap or drag to move through the song"></canvas>
+        </div>
+      </section>
+
+      <!-- Songs -->
+      <section class="panel playlist-panel" aria-label="Songs">
+        <div class="list-head">
+          <h2 class="label">Set list</h2>
+          <label class="check"><input id="auto-next" type="checkbox" checked> Auto play next song at end</label>
+        </div>
+        <ol id="songs" class="playlist"></ol>
+      </section>
+    </div>
+  </div>
+</body>
+</html>
